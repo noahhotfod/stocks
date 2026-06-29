@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Momentum Stock Screener</title>
+<style>
+body{background:#0b1220;color:#eee;font-family:Arial;margin:20px}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #333;padding:8px}
+th{background:#16213e}tr:nth-child(even){background:#111827}
+input{padding:8px;width:300px;margin-bottom:10px;background:#222;color:#fff;border:1px solid #555}
+</style></head><body>
+<h1>AI Momentum Stock Dashboard (Demo)</h1>
+<p>This dashboard ranks candidate stocks using weighted technical scores. It does <b>not</b> predict tomorrow's market.</p>
+<input id="s" placeholder="Search ticker..." onkeyup="filter()">
+<table id="t"><thead><tr>
+<th>Ticker</th><th>Price</th><th>Momentum</th><th>Volume</th><th>RSI</th><th>Catalyst</th><th>Bull %</th>
+</tr></thead><tbody></tbody></table>
+<script>
+const stocks=[
+{t:"OTLK",p:5.12,m:92,v:"340%",r:61,c:"FDA/Clinical",b:74},
+{t:"UPC",p:3.44,m:88,v:"280%",r:58,c:"Momentum",b:70},
+{t:"ABVE",p:2.11,m:84,v:"210%",r:55,c:"News Watch",b:67},
+{t:"SENS",p:0.83,m:80,v:"195%",r:53,c:"Medical",b:64},
+{t:"RIGL",p:9.76,m:78,v:"160%",r:57,c:"Biotech",b:63}
+];
+stocks.sort((a,b)=>b.m-a.m);
+const tb=document.querySelector("#t tbody");
+function draw(list){tb.innerHTML="";list.forEach(x=>tb.innerHTML+=`<tr><td>${x.t}</td><td>$${x.p.toFixed(2)}</td><td>${x.m}</td><td>${x.v}</td><td>${x.r}</td><td>${x.c}</td><td>${x.b}%</td></tr>`);}
+function filter(){const q=document.getElementById("s").value.toUpperCase();draw(stocks.filter(x=>x.t.includes(q)));}
+draw(stocks);
+</script></body></html>
